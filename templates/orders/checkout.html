@@ -1,1 +1,40 @@
-{% extends "base.html" %}{% block content %}<h1>Checkout</h1><div class="row"><div class="col-md-7"><form method="post" class="panel p-4">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Buat Pesanan</button></form></div><div class="col-md-5 panel p-4"><h4>Ringkasan</h4>{% for x in items %}<p>{{ x.product.name }} × {{ x.qty }} — Rp{{ x.subtotal }}</p>{% endfor %}<h5>Total Rp{{ total }}</h5><small class="text-warning">Checkout ini simulasi, bukan pembayaran sungguhan.</small></div></div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Checkout</h1>
+
+<div class="row">
+
+    <div class="col-md-7">
+        <form method="post" class="panel p-4">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn btn-primary">
+                Buat Pesanan
+            </button>
+        </form>
+    </div>
+
+    <div class="col-md-5 panel p-4">
+        <h4>Ringkasan</h4>
+
+        {% for x in items %}
+            <p>
+                {{ x.product.name }} × {{ x.qty }} — Rp{{ x.subtotal }}
+            </p>
+        {% endfor %}
+
+        <h5>Total Rp{{ total }}</h5>
+
+        <small class="text-warning">
+            Checkout ini simulasi, bukan pembayaran sungguhan.
+        </small>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,3 +1,52 @@
-{% extends "base.html" %}{% block title %}Beranda | GameVault{% endblock %}{% block content %}
-<section class="hero p-4 p-md-5 mb-5"><span class="badge text-bg-warning">GAME DIGITAL MARKETPLACE</span><h1 class="display-4 fw-bold mt-3">LEVEL UP YOUR<br><span>GAMING EXPERIENCE.</span></h1><p class="lead">Temukan item dan kebutuhan gaming favoritmu di GameVault.</p><a class="btn btn-primary btn-lg" href="{% url 'store:products' %}">Jelajahi Produk</a></section>
-<h2 class="mb-3">Produk Terbaru</h2><div class="row g-4">{% for product in products %}<div class="col-6 col-md-4 col-lg-3">{% include "store/card.html" %}</div>{% empty %}<p>Belum ada produk. Tambahkan melalui Admin.</p>{% endfor %}</div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}
+    Beranda | GameVault
+{% endblock %}
+
+{% block content %}
+
+<section class="hero p-4 p-md-5 mb-5">
+
+    <span class="badge text-bg-warning">
+        GAME DIGITAL MARKETPLACE
+    </span>
+
+    <h1 class="display-4 fw-bold mt-3">
+        LEVEL UP YOUR
+        <br>
+        <span>GAMING EXPERIENCE.</span>
+    </h1>
+
+    <p class="lead">
+        Temukan item dan kebutuhan gaming favoritmu di GameVault.
+    </p>
+
+    <a class="btn btn-primary btn-lg" href="{% url 'store:products' %}">
+        Jelajahi Produk
+    </a>
+
+</section>
+
+<h2 class="mb-3">
+    Produk Terbaru
+</h2>
+
+<div class="row g-4">
+
+    {% for product in products %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+            {% include "store/card.html" %}
+        </div>
+
+    {% empty %}
+
+        <p>Belum ada produk. Tambahkan melalui Admin.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

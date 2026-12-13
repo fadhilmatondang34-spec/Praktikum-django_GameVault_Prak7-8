@@ -1,1 +1,22 @@
-{% extends "base.html" %}{% block content %}<div class="auth"><h2>Daftar Akun</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary w-100">Daftar</button></form></div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth">
+
+    <h2>Daftar Akun</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn btn-primary w-100">
+            Daftar
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

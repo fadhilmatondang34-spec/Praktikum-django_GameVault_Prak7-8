@@ -1,1 +1,34 @@
-{% extends "base.html" %}{% block content %}<div class="panel p-4"><h1>Pesanan #{{ order.id }}</h1><p>Status: {{ order.get_status_display }}</p><p>{{ order.name }} · {{ order.email }}</p><p>{{ order.address }}</p><hr>{% for x in order.items.all %}<p>{{ x.product_name }} × {{ x.qty }} — Rp{{ x.subtotal }}</p>{% endfor %}<h3 class="price">Total Rp{{ order.total }}</h3><small class="text-warning">Status pembayaran dikelola admin; tidak ada pembayaran online.</small></div>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="panel p-4">
+
+    <h1>Pesanan #{{ order.id }}</h1>
+
+    <p>Status: {{ order.get_status_display }}</p>
+
+    <p>{{ order.name }} · {{ order.email }}</p>
+
+    <p>{{ order.address }}</p>
+
+    <hr>
+
+    {% for x in order.items.all %}
+        <p>
+            {{ x.product_name }} × {{ x.qty }} — Rp{{ x.subtotal }}
+        </p>
+    {% endfor %}
+
+    <h3 class="price">
+        Total Rp{{ order.total }}
+    </h3>
+
+    <small class="text-warning">
+        Status pembayaran dikelola admin; tidak ada pembayaran online.
+    </small>
+
+</div>
+
+{% endblock %}
