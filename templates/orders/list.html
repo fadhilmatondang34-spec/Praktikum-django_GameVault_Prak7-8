@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Pesanan Saya</h1>{% for o in orders %}<div class="panel p-3 mb-2"><a href="{% url 'orders:detail' o.id %}">Pesanan #{{ o.id }}</a> — Rp{{ o.total }} — {{ o.get_status_display }}</div>{% empty %}<p>Belum ada pesanan.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,42 @@
+
+<div class="card h-100 product-card">
+
+    <!-- GAMBAR PRODUK -->
+    <div class="product-image-wrapper">
+        {% if product.image %}
+            <img
+                src="{{ product.image.url }}"
+                alt="{{ product.name }}"
+                class="product-image"
+            >
+        {% else %}
+            <div class="placeholder">
+                <span>🎮</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- INFORMASI PRODUK -->
+    <div class="card-body d-flex flex-column">
+
+        <small class="text-info">
+            {{ product.category.name }}
+        </small>
+
+        <h5 class="product-title">
+            {{ product.name }}
+        </h5>
+
+        <strong class="price mt-auto mb-3">
+            Rp{{ product.price }}
+        </strong>
+
+        <a
+            class="btn btn-outline-primary"
+            href="{% url 'store:detail' product.slug %}"
+        >
+            Detail
+        </a>
+
+    </div>
+</div>

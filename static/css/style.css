@@ -1,0 +1,273 @@
+
+/* ========================================
+   GAMEVAULT - GLOBAL STYLE
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1020;
+    color: #edf2ff;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.gv-nav {
+    background: #10182b;
+    border-bottom: 1px solid #34415f;
+    padding: 10px 0;
+}
+
+.navbar-logo {
+    height: 55px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar-brand {
+    padding: 0;
+    margin-right: 25px;
+}
+
+.gv-nav .nav-link {
+    color: #cbd5e1;
+    transition: color 0.3s ease;
+}
+
+.gv-nav .nav-link:hover {
+    color: #a78bfa;
+}
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero {
+    border-radius: 24px;
+    background: radial-gradient(
+        circle at 85% 15%,
+        #5836a4,
+        #1b2440 60%
+    );
+    border: 1px solid #46527a;
+    padding: 3rem;
+}
+
+.hero span {
+    color: #c4b5fd;
+}
+
+/* ========================================
+   PRODUCT CARD
+======================================== */
+
+.product-card,
+.panel,
+.auth {
+    background: #151f35;
+    color: #edf2ff;
+    border: 1px solid #34415f;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.product-card {
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #8065d9;
+}
+
+.product-card .card-body {
+    background: #151f35;
+}
+
+.product-card h5 {
+    color: #fff;
+}
+
+.placeholder {
+    height: 160px;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    background: linear-gradient(
+        135deg,
+        #242e50,
+        #56378b
+    );
+}
+
+.placeholder.big {
+    height: 330px;
+    border-radius: 18px;
+    font-size: 7rem;
+}
+
+/* ========================================
+   PRICE
+======================================== */
+
+.price {
+    color: #67e8f9;
+    font-weight: 800;
+}
+
+/* ========================================
+   AUTHENTICATION
+======================================== */
+
+.auth {
+    max-width: 480px;
+    margin: auto;
+    padding: 2rem;
+}
+
+.form-control {
+    background: #0e1729;
+    color: #fff;
+    border-color: #465474;
+}
+
+.form-control:focus {
+    background: #0e1729;
+    color: #fff;
+    border-color: #8065d9;
+    box-shadow: 0 0 0 0.2rem rgba(128, 101, 217, 0.2);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn-primary {
+    background: #7652dc;
+    border-color: #7652dc;
+}
+
+.btn-primary:hover {
+    background: #6240c0;
+    border-color: #6240c0;
+}
+
+.btn-outline-primary {
+    color: #c4b5fd;
+    border-color: #8065d9;
+}
+
+.btn-outline-primary:hover {
+    background: #7652dc;
+    border-color: #7652dc;
+    color: #fff;
+}
+
+/* ========================================
+   TABLE
+======================================== */
+
+.table-dark {
+    --bs-table-bg: #151f35;
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+a {
+    color: #b9a6ff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #d8ccff;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    border-top: 1px solid #26334e;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .navbar-logo {
+        height: 45px;
+        max-width: 150px;
+    }
+
+    .hero {
+        padding: 2rem 1.5rem;
+    }
+
+    .placeholder.big {
+        height: 230px;
+    }
+}
+
+
+/* ========================================
+   PRODUCT IMAGE GAMEVAULT
+======================================== */
+
+.product-image-wrapper {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #242e50, #56378b);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.07);
+}
+
+.product-image-wrapper .placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 4rem;
+    background: transparent;
+}
+
+.product-title {
+    color: #fff;
+    margin-top: 8px;
+    min-height: 55px;
+}
+
+@media (max-width: 768px) {
+    .product-image-wrapper {
+        height: 140px;
+    }
+}
