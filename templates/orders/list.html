@@ -3,32 +3,24 @@
 
 {% block content %}
 
-<div class="panel p-4">
+<h1>Pesanan Saya</h1>
 
-    <h1>Pesanan #{{ order.id }}</h1>
+{% for o in orders %}
 
-    <p>Status: {{ order.get_status_display }}</p>
+    <div class="panel p-3 mb-2">
 
-    <p>{{ order.name }} · {{ order.email }}</p>
+        <a href="{% url 'orders:detail' o.id %}">
+            Pesanan #{{ o.id }}
+        </a>
 
-    <p>{{ order.address }}</p>
+        — Rp{{ o.total }} — {{ o.get_status_display }}
 
-    <hr>
+    </div>
 
-    {% for x in order.items.all %}
-        <p>
-            {{ x.product_name }} × {{ x.qty }} — Rp{{ x.subtotal }}
-        </p>
-    {% endfor %}
+{% empty %}
 
-    <h3 class="price">
-        Total Rp{{ order.total }}
-    </h3>
+    <p>Belum ada pesanan.</p>
 
-    <small class="text-warning">
-        Status pembayaran dikelola admin; tidak ada pembayaran online.
-    </small>
-
-</div>
+{% endfor %}
 
 {% endblock %}
